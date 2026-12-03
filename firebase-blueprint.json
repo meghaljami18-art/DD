@@ -1,0 +1,544 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated shopkeeper profile keyed by Firebase UID",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Verified shopkeeper email"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Shopkeeper display name"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Kirana store root record owned by a shopkeeper UID",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "nextBillNo": {
+          "type": "number"
+        },
+        "seeded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "shopName", "nextBillNo", "seeded", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Kirana udhaar customer account with PII and decimal balance string",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "nameAlt": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "areaTag": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "balance": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "nameAlt", "areaTag", "phone", "balance", "createdAt", "updatedAt"]
+    },
+    "Item": {
+      "title": "Item",
+      "description": "Kirana inventory item with fixed-point price and stock quantity strings",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["kg", "g", "litre", "ml", "pcs", "packet"]
+        },
+        "price": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(|\\d+\\.\\d{2})$"
+        },
+        "stockQty": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^\\d+\\.\\d{3}$"
+        },
+        "lowStockAt": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^\\d+\\.\\d{3}$"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "aliasesText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "unit", "price", "stockQty", "lowStockAt", "active", "aliasesText", "createdAt", "updatedAt"]
+    },
+    "Draft": {
+      "title": "Draft",
+      "description": "Idempotent billing, udhaar, or repayment draft awaiting explicit confirmation",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "transactionType": {
+          "type": "string",
+          "enum": ["sale", "udhaar", "repayment"]
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["cash", "upi", "mixed", "udhaar"]
+        },
+        "total": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "paidAmount": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "udhaarAmount": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "transcript": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["awaiting_confirmation", "committed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "idempotencyKey", "transactionType", "customerId", "paymentMode", "total", "paidAmount", "udhaarAmount", "itemsSummary", "note", "transcript", "status", "createdAt", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "Committed bill record with terminal reversal lock",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "billNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "draftId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "total": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "paidAmount": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["cash", "upi", "mixed", "udhaar"]
+        },
+        "udhaarAmount": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "reversed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "billNo", "draftId", "customerId", "customerName", "total", "paidAmount", "paymentMode", "udhaarAmount", "itemsSummary", "status", "createdAt", "updatedAt"]
+    },
+    "BillItem": {
+      "title": "BillItem",
+      "description": "Immutable bill line item stored in subcollection under Bill",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "billId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["kg", "g", "litre", "ml", "pcs", "packet"]
+        },
+        "qty": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^\\d+\\.\\d{3}$"
+        },
+        "unitPrice": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "lineTotal": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "billId", "itemId", "itemName", "unit", "qty", "unitPrice", "lineTotal", "createdAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Append-only udhaar ledger credit, repayment, or reversal row",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["credit", "repayment", "reversal"]
+        },
+        "delta": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^-?\\d+\\.\\d{2}$"
+        },
+        "balanceAfter": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d+\\.\\d{2}$"
+        },
+        "billId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "billNo": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "draftId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "reversesEntryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["", "cash", "upi", "mixed", "udhaar"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "transcript": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "customerId", "customerName", "entryType", "delta", "balanceAfter", "billId", "billNo", "draftId", "reversesEntryId", "paymentMode", "note", "transcript", "createdAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Append-only inventory stock movement row",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "delta": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^-?\\d+\\.\\d{3}$"
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["sale", "reversal", "restock", "adjustment"]
+        },
+        "billId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "reversesMovementId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "itemId", "delta", "reason", "billId", "reversesMovementId", "createdAt"]
+    },
+    "ActionLog": {
+      "title": "ActionLog",
+      "description": "Append-only audit log for drafts, commits, rejections, and reversals",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "draftId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "entityType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "entityId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["success", "rejected", "error"]
+        },
+        "errorCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "latencyMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "draftId", "action", "entityType", "entityId", "outcome", "errorCode", "latencyMs", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private shopkeeper user profile keyed by auth UID"
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Shop root document owning customers, items, bills, ledger entries, and stock movements"
+    },
+    "/shops/{shopId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer accounts with PII restricted to the shop owner"
+    },
+    "/shops/{shopId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/Item" },
+      "description": "Store inventory catalog items and live stock balances"
+    },
+    "/shops/{shopId}/drafts/{draftId}": {
+      "schema": { "$ref": "#/entities/Draft" },
+      "description": "Idempotent transaction drafts awaiting confirmation"
+    },
+    "/shops/{shopId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "Committed itemized bills with active -> reversed terminal lock"
+    },
+    "/shops/{shopId}/bills/{billId}/billItems/{lineId}": {
+      "schema": { "$ref": "#/entities/BillItem" },
+      "description": "Immutable bill line items"
+    },
+    "/shops/{shopId}/ledgerEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "Append-only ledger entries"
+    },
+    "/shops/{shopId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Append-only stock movements"
+    },
+    "/shops/{shopId}/actionLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActionLog" },
+      "description": "Append-only action log entries with latencyMs"
+    }
+  }
+}

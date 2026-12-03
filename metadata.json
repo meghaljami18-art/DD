@@ -1,0 +1,6 @@
+{
+  "name": "Dukaan Dost",
+  "description": "Multilingual voice-first Udhaar ledger for Indian kirana stores. Speak in Telugu, Tenglish, Hinglish, or English with Gemini Live audio-to-audio workflows, resolve duplicate names, and confirm safely before saving.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

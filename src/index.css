@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --dd-bg: #FAF8F5;
+  --dd-surface: #FFFFFF;
+  --dd-surface-muted: #F3EFE8;
+  --dd-ink: #0F172A;
+  --dd-ink-secondary: #334155;
+  --dd-muted: #64748B;
+  --dd-border: #E5E0D8;
+  --dd-border-strong: #CBD5E1;
+  --dd-emerald: #059669;
+  --dd-emerald-soft: #ECFDF5;
+  --dd-emerald-border: #A7F3D0;
+  --dd-amber: #D97706;
+  --dd-amber-soft: #FFFBEB;
+  --dd-amber-border: #FDE68A;
+  --dd-red: #DC2626;
+  --dd-red-soft: #FEF2F2;
+  --dd-red-border: #FECACA;
+}
+
+@layer base {
+  html {
+    background-color: var(--dd-bg);
+    color: var(--dd-ink);
+    font-family: 'DM Sans', 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--dd-bg);
+    color: var(--dd-ink);
+    overflow-x: clip;
+  }
+
+  :where(a[href], button, [role="button"], [role="tab"], [role="link"], summary, label[for], select, [data-clickable]) {
+    cursor: pointer;
+  }
+
+  :where(button:disabled, select:disabled, input:disabled, textarea:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+}
+
+.dd-app {
+  background-color: var(--dd-bg);
+  color: var(--dd-ink);
+  font-family: 'DM Sans', 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif;
+}
+
+.dd-heading {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  word-spacing: 0.04em;
+}
+
+.dd-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dd-app ::selection {
+  background: #0F172A;
+  color: #FAF8F5;
+}
+
+.dd-app :focus-visible {
+  outline: 2px solid #0F172A;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .dd-card {
+    background-color: var(--dd-surface);
+    border: 1px solid var(--dd-border);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .dd-card-elevated {
+    background-color: var(--dd-surface);
+    border: 1px solid var(--dd-border);
+    border-radius: 20px;
+    box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+}
+
+.dd-digit {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-digit {
+    transition: none !important;
+  }
+}

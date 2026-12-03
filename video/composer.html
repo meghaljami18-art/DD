@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dukaan Dost Video Composer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@500;700;800;900&family=Noto+Sans+Telugu:wght@600;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #FFF5EA;
+      --ink: #141217;
+      --tang: #FF6A13;
+      --lilac: #C6B0FF;
+      --lilac-soft: #ECE3FF;
+      --mint: #93EDC3;
+      --mint-soft: #DDFAEB;
+      --butter: #FFE15A;
+      --pink: #FF9CC5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Gabarito', 'Noto Sans Telugu', sans-serif;
+    }
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(20, 18, 23, 0.14) 1.8px, transparent 2px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+    .display {
+      font-family: 'Bagel Fat One', 'Gabarito', sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 0.94;
+    }
+    .sticker {
+      border: 4px solid var(--ink);
+      box-shadow: 8px 10px 0 var(--ink);
+    }
+    .sticker-sm {
+      border: 3px solid var(--ink);
+      box-shadow: 5px 6px 0 var(--ink);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 3.5px solid var(--ink);
+      box-shadow: 5px 6px 0 var(--ink);
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .caption-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 42px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 90;
+    }
+    .caption-box {
+      max-width: 1380px;
+      background: rgba(20, 18, 23, 0.94);
+      color: #FFF5EA;
+      border: 3px solid #FFE15A;
+      box-shadow: 6px 8px 0 rgba(20, 18, 23, 0.45);
+      border-radius: 22px;
+      padding: 16px 34px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.28;
+      text-align: center;
+    }
+    .top-brand-bar {
+      position: absolute;
+      top: 30px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 80;
+      pointer-events: none;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 5px 0 var(--ink);
+      border-radius: 18px;
+      padding: 10px 20px;
+      font-weight: 900;
+      font-size: 22px;
+    }
+    .scene-chip {
+      background: var(--butter);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 5px 0 var(--ink);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .browser-frame {
+      position: relative;
+      background: #FFFFFF;
+      border: 4px solid var(--ink);
+      box-shadow: 12px 14px 0 var(--ink);
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    .browser-chrome {
+      height: 46px;
+      background: var(--butter);
+      border-bottom: 3.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .browser-dots {
+      display: flex;
+      gap: 9px;
+    }
+    .browser-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+    }
+    .progress-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: rgba(20, 18, 23, 0.14);
+      z-index: 95;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tang);
+      width: 0%;
+    }
+    .cursor-ring {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 4px solid var(--tang);
+      background: rgba(255, 225, 90, 0.35);
+      box-shadow: 0 0 0 4px var(--ink);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 75;
+    }
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 44px;
+    }
+    .wave-bar {
+      width: 8px;
+      border-radius: 999px;
+      background: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage" class="stage"></div>
+  <script>
+    const KITE_SVG = (size = 56) => `
+      <svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 2 L35 17 L20 38 L5 17 Z" fill="#FF6A13" stroke="#141217" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M20 2 L35 17 L20 17 Z" fill="#C6B0FF" />
+        <path d="M5 17 L20 17 L20 38 Z" fill="#93EDC3" />
+        <path d="M20 2 L20 38 M5 17 L35 17" stroke="#141217" stroke-width="2" />
+        <path d="M20 2 L35 17 L20 38 L5 17 Z" fill="none" stroke="#141217" stroke-width="2.5" stroke-linejoin="round" />
+      </svg>
+    `;
+
+    const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+    const lerp = (a, b, t) => a + (b - a) * clamp(t);
+    const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+    const seg = (t, a, b) => clamp((t - a) / Math.max(0.001, b - a));
+
+    let TIMELINE = null;
+    window.setTimeline = (tl) => { TIMELINE = tl; };
+
+    function getActiveCaption(t) {
+      if (!TIMELINE) return null;
+      for (const b of TIMELINE.beats) {
+        if (t >= b.start && t <= b.end + 0.15) return b.text;
+      }
+      return null;
+    }
+
+    function topBar(label, bg = '#FFE15A', hide = false) {
+      if (hide) return '';
+      return `
+        <div class="top-brand-bar">
+          <div class="brand-chip">
+            ${KITE_SVG(36)}
+            <span class="display" style="font-size:28px;">dukaan dost</span>
+          </div>
+          <div class="scene-chip" style="background:${bg}">${label}</div>
+        </div>
+      `;
+    }
+
+    function captionOverlay(t) {
+      const cap = getActiveCaption(t);
+      if (!cap) return '';
+      return `
+        <div class="caption-wrap">
+          <div class="caption-box">${cap}</div>
+        </div>
+      `;
+    }
+
+    function progressOverlay(t) {
+      const total = TIMELINE ? TIMELINE.totalDuration : 157;
+      const pct = clamp(t / total) * 100;
+      return `<div class="progress-bar"><div class="progress-fill" style="width:${pct.toFixed(2)}%"></div></div>`;
+    }
+
+    function renderScene1(t) {
+      // 0 - 14.8s: Kirana hook -> Meet Dukaan Dost reveal at t=7.0s
+      if (t < 7.1) {
+        const k1 = easeOut(seg(t, 0.2, 0.9));
+        const k2 = easeOut(seg(t, 2.2, 2.9));
+        const k3 = easeOut(seg(t, 4.3, 5.0));
+        const zoom = lerp(1.02, 1.11, seg(t, 0, 7.1));
+        const panX = lerp(0, -28, seg(t, 0, 7.1));
+        return `
+          <div class="scene-layer" style="background:#141217;">
+            <img src="/assets/kirana_counter_scene.jpg"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(${zoom}) translateX(${panX}px);filter:brightness(0.86);" />
+            <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(20,18,23,0.82) 0%, rgba(20,18,23,0.42) 52%, rgba(20,18,23,0.12) 100%);"></div>
+
+            <div style="position:absolute;left:96px;top:170px;max-width:860px;display:flex;flex-direction:column;gap:22px;">
+              <div class="pill" style="background:#FFE15A;width:fit-content;opacity:${k1};transform:translateY(${lerp(26,0,k1)}px);">
+                INDIAN KIRANA COUNTERS
+              </div>
+              <div class="display" style="font-size:84px;color:#FFF5EA;text-shadow:6px 7px 0 #141217;opacity:${k1};transform:translateY(${lerp(36,0,k1)}px);">
+                EVERYDAY SALES.
+              </div>
+              <div class="display" style="font-size:84px;color:#FFE15A;text-shadow:6px 7px 0 #141217;opacity:${k2};transform:translateY(${lerp(36,0,k2)}px);">
+                COUNTLESS TRANSACTIONS.
+              </div>
+              <div class="display" style="font-size:78px;color:#93EDC3;text-shadow:6px 7px 0 #141217;opacity:${k3};transform:translateY(${lerp(36,0,k3)}px);">
+                AND A LEDGER TO MANAGE.
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const p = easeOut(seg(t, 7.1, 8.1));
+      const pTag = easeOut(seg(t, 8.8, 9.6));
+      const pSub = easeOut(seg(t, 10.2, 11.2));
+      const kiteRot = lerp(-18, 0, p);
+      return `
+        <div class="scene-layer" style="background:var(--tang);">
+          <div class="dots" style="opacity:0.45;"></div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 120px;">
+            <div style="transform:scale(${lerp(0.65,1,p)}) rotate(${kiteRot}deg);opacity:${p};margin-bottom:26px;">
+              <div class="sticker" style="background:var(--paper);border-radius:36px;padding:28px;display:inline-flex;align-items:center;gap:22px;">
+                ${KITE_SVG(108)}
+                <span class="display" style="font-size:94px;color:var(--ink);">dukaan dost</span>
+              </div>
+            </div>
+            <div class="pill" style="background:var(--butter);font-size:32px;padding:16px 42px;opacity:${pTag};transform:translateY(${lerp(30,0,pTag)}px);">
+              MEET DUKAAN DOST · VOICE IN, QUIET VISUAL OUT
+            </div>
+            <div class="display" style="margin-top:30px;font-size:86px;color:var(--ink);opacity:${pSub};transform:translateY(${lerp(28,0,pSub)}px);">
+              Speak it. <span style="background:var(--butter);padding:4px 20px;border-radius:20px;border:4px solid var(--ink);">Verify it.</span> Save it.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScene2(t) {
+      // 14.8 - 34.5s: The Problem
+      const local = t - 14.8;
+      const zoom = lerp(1.0, 1.10, seg(local, 0, 19.5));
+      const c1 = easeOut(seg(local, 0.5, 1.2));
+      const c2 = easeOut(seg(local, 4.0, 4.8));
+      const c3 = easeOut(seg(local, 7.6, 8.4));
+      const c4 = easeOut(seg(local, 11.5, 12.3));
+      const finalBanner = easeOut(seg(local, 14.8, 15.6));
+
+      return `
+        <div class="scene-layer" style="background:var(--paper);">
+          <div class="dots"></div>
+          ${topBar('01 · The Problem', '#FF9CC5')}
+
+          <div style="position:absolute;left:72px;top:128px;width:930px;height:760px;">
+            <div class="browser-frame" style="width:100%;height:100%;background:var(--paper);">
+              <div class="browser-chrome" style="background:var(--pink);">
+                <div class="browser-dots">
+                  <span class="browser-dot" style="background:#FF6A13;"></span>
+                  <span class="browser-dot" style="background:#FFE15A;"></span>
+                  <span class="browser-dot" style="background:#93EDC3;"></span>
+                </div>
+                <span>Traditional Paper Khata · Rush Hour Counter</span>
+              </div>
+              <div style="position:relative;width:100%;height:710px;overflow:hidden;">
+                <img src="/assets/udhaar_notebook_chaos.jpg"
+                  style="width:100%;height:100%;object-fit:cover;transform:scale(${zoom});" />
+                <div class="sticker-sm" style="position:absolute;left:36px;bottom:34px;background:var(--butter);border-radius:18px;padding:14px 24px;font-size:24px;font-weight:900;opacity:${c3};transform:translateY(${lerp(20,0,c3)}px);">
+                  Wait... which “Ramesh” owes ₹850?
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:1050px;top:130px;right:72px;display:flex;flex-direction:column;gap:22px;">
+            <h2 class="display" style="font-size:66px;line-height:0.96;">
+              Manual Udhaar<br/>Slows You Down.
+            </h2>
+
+            <div class="sticker-sm" style="background:#FFFFFF;border-radius:22px;padding:22px 26px;opacity:${c1};transform:translateX(${lerp(60,0,c1)}px);">
+              <div style="font-size:16px;font-weight:900;color:var(--tang);letter-spacing:0.08em;">01 · RUSH HOUR FRICTION</div>
+              <div style="font-size:28px;font-weight:800;margin-top:4px;">Writing notebooks or tapping long forms while customers wait</div>
+            </div>
+
+            <div class="sticker-sm" style="background:var(--butter);border-radius:22px;padding:22px 26px;opacity:${c2};transform:translateX(${lerp(60,0,c2)}px);">
+              <div style="font-size:16px;font-weight:900;letter-spacing:0.08em;">02 · HARD TO RECALL</div>
+              <div style="font-size:28px;font-weight:800;margin-top:4px;">Flipping dozens of pages just to check a single customer due</div>
+            </div>
+
+            <div class="sticker-sm" style="background:var(--lilac-soft);border-radius:22px;padding:22px 26px;opacity:${c3};transform:translateX(${lerp(60,0,c3)}px);">
+              <div style="font-size:16px;font-weight:900;letter-spacing:0.08em;">03 · DUPLICATE NAMES</div>
+              <div style="font-size:28px;font-weight:800;margin-top:4px;">Ramesh Kumar vs. Ramesh Auto — easy to log under the wrong person</div>
+            </div>
+
+            <div class="sticker-sm" style="background:var(--ink);color:var(--mint);border-radius:22px;padding:22px 28px;opacity:${finalBanner};transform:scale(${lerp(0.92,1,finalBanner)});">
+              <div class="display" style="font-size:38px;color:var(--mint);">SPEED WITHOUT LOSING ACCURACY</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScene3(t) {
+      // 34.5 - 55.0s: Introducing the Solution (Real Hero -> Voice Desk -> Khata)
+      const local = t - 34.5;
+      let screen = '/assets/screens/01_hero.png';
+      let urlLabel = 'localhost:3000 — Landing Page';
+      let headline = 'VOICE IN. QUIET VISUAL OUT.';
+      let badgeText = 'TELUGU + TENGLISH + ENGLISH';
+      let badgeBg = '#FFE15A';
+      let zoom = lerp(1.0, 1.07, seg(local, 0, 6.5));
+      let tx = 0, ty = 0;
+
+      if (local >= 6.5 && local < 13.5) {
+        screen = '/assets/screens/02_voice_desk_idle.png';
+        urlLabel = 'localhost:3000/#dd-voice — Voice Desk';
+        headline = 'JUST SPEAK OR TYPE.';
+        badgeText = 'NO COMPLEX FORMS TO NAVIGATE';
+        badgeBg = '#93EDC3';
+        zoom = lerp(1.02, 1.12, seg(local, 6.5, 13.5));
+        tx = lerp(0, 30, seg(local, 6.5, 13.5));
+      } else if (local >= 13.5) {
+        screen = '/assets/screens/09_ledger_list.png';
+        urlLabel = 'localhost:3000/#dd-ledger — Customer Khata';
+        headline = 'SILENT ON-SCREEN LEDGER';
+        badgeText = 'BALANCES OFF SPOKEN AUDIO BY DEFAULT';
+        badgeBg = '#C6B0FF';
+        zoom = lerp(1.0, 1.08, seg(local, 13.5, 20.5));
+        ty = lerp(0, -25, seg(local, 13.5, 20.5));
+      }
+
+      return `
+        <div class="scene-layer" style="background:var(--lilac-soft);">
+          <div class="dots"></div>
+          ${topBar('02 · The Solution', badgeBg)}
+
+          <div style="position:absolute;left:72px;top:114px;right:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+            <div class="display" style="font-size:56px;color:var(--ink);">${headline}</div>
+            <div class="pill" style="background:${badgeBg};font-size:22px;padding:12px 26px;">${badgeText}</div>
+          </div>
+
+          <div style="position:absolute;left:72px;top:198px;right:72px;height:730px;">
+            <div class="browser-frame" style="width:100%;height:100%;">
+              <div class="browser-chrome">
+                <div class="browser-dots">
+                  <span class="browser-dot" style="background:#FF6A13;"></span>
+                  <span class="browser-dot" style="background:#FFE15A;"></span>
+                  <span class="browser-dot" style="background:#93EDC3;"></span>
+                </div>
+                <span>${urlLabel} · Live Prototype Capture</span>
+                <span style="background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:3px 14px;font-size:14px;">REAL UI</span>
+              </div>
+              <div style="width:100%;height:680px;overflow:hidden;background:var(--paper);">
+                <img src="${screen}" style="width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(${zoom}) translate(${tx}px, ${ty}px);" />
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScene4(t) {
+      // 55.0 - 93.6s: Live Product Demonstration (Ramesh +500 + Suresh -200)
+      const local = t - 55.0;
+      let screen = '/assets/screens/03_voice_desk_typed.png';
+      let stepLabel = 'STEP 1 · SPEAK OR TYPE COMMAND';
+      let stepBg = '#FFE15A';
+      let zoom = 1.04;
+      let ox = '50%', oy = '40%';
+      let showWave = true;
+      let cursor = null;
+      let callout = {
+        title: 'Voice / Text Input',
+        body: '“Ramesh ki 500 rupees udhaar add cheyyi”',
+        bg: '#FFE15A',
+      };
+
+      if (local >= 7.2 && local < 14.4) {
+        screen = '/assets/screens/03_voice_desk_typed.png';
+        stepLabel = 'STEP 2 · DETERMINISTIC LOCAL PARSER';
+        stepBg = '#93EDC3';
+        zoom = lerp(1.05, 1.18, seg(local, 7.2, 14.4));
+        ox = '25%'; oy = '55%';
+        callout = {
+          title: 'Built-In Deterministic Parser',
+          body: 'Browser speech (when supported) → Intent: ADD_UDHAAR · ₹500 · “Ramesh”',
+          bg: '#93EDC3',
+        };
+      } else if (local >= 14.4 && local < 21.6) {
+        screen = '/assets/screens/04_voice_desk_duplicate.png';
+        stepLabel = 'STEP 3 · DUPLICATE NAME CHECK';
+        stepBg = '#FFE15A';
+        zoom = lerp(1.06, 1.24, seg(local, 14.4, 21.6));
+        ox = '76%'; oy = '55%';
+        showWave = false;
+        cursor = { x: lerp(1280, 1210, seg(local, 18.0, 20.8)), y: lerp(620, 515, seg(local, 18.0, 20.8)) };
+        callout = {
+          title: 'Duplicate Name Detected',
+          body: 'Never guesses! Prompts between Ramesh Kumar (₹850) & Ramesh Auto (₹300).',
+          bg: '#FFE15A',
+        };
+      } else if (local >= 21.6 && local < 28.0) {
+        screen = '/assets/screens/05_voice_desk_confirm_ramesh.png';
+        stepLabel = 'STEP 4 · REVIEW & EXPLICIT CONFIRM';
+        stepBg = '#C6B0FF';
+        zoom = lerp(1.08, 1.24, seg(local, 21.6, 28.0));
+        ox = '76%'; oy = '58%';
+        showWave = false;
+        cursor = { x: lerp(1220, 1140, seg(local, 25.0, 27.2)), y: lerp(560, 745, seg(local, 25.0, 27.2)) };
+        callout = {
+          title: 'No Accidental Saves',
+          body: 'Editable Preview: Previous ₹850 + ₹500 → New Due ₹1,350. Tap Confirm & Save.',
+          bg: '#C6B0FF',
+        };
+      } else if (local >= 28.0 && local < 31.2) {
+        screen = '/assets/screens/06_voice_desk_saved_ramesh.png';
+        stepLabel = 'SAVED TO KHATA · UPDATED';
+        stepBg = '#93EDC3';
+        zoom = 1.15;
+        ox = '75%'; oy = '52%';
+        showWave = false;
+        callout = {
+          title: 'Ramesh Kumar Updated',
+          body: 'Balance updated from ₹850 to ₹1,350 after explicit confirmation.',
+          bg: '#93EDC3',
+        };
+      } else if (local >= 31.2 && local < 35.2) {
+        screen = '/assets/screens/07_voice_desk_repay_suresh.png';
+        stepLabel = 'REPAYMENT · REVIEW FIRST';
+        stepBg = '#93EDC3';
+        zoom = 1.18;
+        ox = '75%'; oy = '55%';
+        showWave = false;
+        callout = {
+          title: 'Repayment: “Suresh 200 rupees ichadu”',
+          body: 'Preview shows ₹650 − ₹200 → ₹450 before saving.',
+          bg: '#DDFAEB',
+        };
+      } else if (local >= 35.2) {
+        screen = '/assets/screens/08_voice_desk_repay_saved.png';
+        stepLabel = 'NO ACCIDENTAL SAVES · VERIFIED';
+        stepBg = '#FFE15A';
+        zoom = 1.14;
+        ox = '75%'; oy = '52%';
+        showWave = false;
+        callout = {
+          title: 'Review First. Confirm Next.',
+          body: 'Suresh Reddy updated to ₹450. Overpayments exceeding balance are blocked.',
+          bg: '#FFE15A',
+        };
+      }
+
+      const waveBars = Array.from({ length: 18 }, (_, i) => {
+        const h = Math.round(12 + 26 * Math.abs(Math.sin(t * 9 + i * 0.65)));
+        return `<div class="wave-bar" style="height:${h}px;"></div>`;
+      }).join('');
+
+      return `
+        <div class="scene-layer" style="background:var(--paper);">
+          <div class="dots"></div>
+          ${topBar('03 · Live Product Demo', stepBg)}
+
+          <div style="position:absolute;left:64px;top:114px;right:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+            <div class="pill" style="background:${stepBg};font-size:22px;">${stepLabel}</div>
+            <div class="sticker-sm" style="background:#FFFFFF;border-radius:18px;padding:12px 24px;display:flex;align-items:center;gap:20px;max-width:1040px;">
+              ${showWave ? `<div class="wave-bars">${waveBars}</div>` : ''}
+              <div>
+                <div style="font-size:15px;font-weight:900;text-transform:uppercase;color:var(--tang);">${callout.title}</div>
+                <div style="font-size:22px;font-weight:800;">${callout.body}</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:64px;top:212px;right:64px;height:718px;">
+            <div class="browser-frame" style="width:100%;height:100%;">
+              <div class="browser-chrome">
+                <div class="browser-dots">
+                  <span class="browser-dot" style="background:#FF6A13;"></span>
+                  <span class="browser-dot" style="background:#FFE15A;"></span>
+                  <span class="browser-dot" style="background:#93EDC3;"></span>
+                </div>
+                <span>Illustrative Demo Recording · Dukaan Dost Voice Desk</span>
+                <span style="background:var(--butter);border:2px solid var(--ink);border-radius:999px;padding:3px 14px;font-size:14px;">ILLUSTRATIVE DEMO DATA</span>
+              </div>
+              <div style="width:100%;height:668px;overflow:hidden;position:relative;">
+                <img src="${screen}" style="width:100%;height:100%;object-fit:cover;object-position:top center;transform-origin:${ox} ${oy};transform:scale(${zoom});" />
+              </div>
+            </div>
+            ${cursor ? `<div class="cursor-ring" style="left:${cursor.x}px;top:${cursor.y}px;"></div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScene5(t) {
+      // 93.6 - 119.0s: Features (A. Customer Khata, B. Privacy Mode, C. Illustrative Estimator)
+      const local = t - 93.6;
+      let screen = '/assets/screens/09_ledger_list.png';
+      let featTitle = 'A · CUSTOMER KHATA';
+      let featDesc = 'Search accounts, filter pending or settled dues, and inspect expandable history.';
+      let bg = '#FFE15A';
+      let zoom = lerp(1.0, 1.09, seg(local, 0, 8.6));
+
+      if (local >= 8.6 && local < 16.6) {
+        screen = local < 13.0 ? '/assets/screens/10_ledger_privacy_on.png' : '/assets/screens/11_voice_desk_privacy_on.png';
+        featTitle = 'B · PRIVACY MODE';
+        featDesc = 'Masks amounts, names, phones, lanes, notes & transcripts on screen; gates CSV export.';
+        bg = '#93EDC3';
+        zoom = lerp(1.02, 1.11, seg(local, 8.6, 16.6));
+      } else if (local >= 16.6) {
+        screen = '/assets/screens/12_estimator.png';
+        featTitle = 'C · ILLUSTRATIVE ESTIMATOR';
+        featDesc = 'Sample 26-day credit calculator (example math only — not measured store results).';
+        bg = '#C6B0FF';
+        zoom = lerp(1.0, 1.09, seg(local, 16.6, 25.4));
+      }
+
+      return `
+        <div class="scene-layer" style="background:var(--mint-soft);">
+          <div class="dots"></div>
+          ${topBar('04 · Key Features', bg)}
+
+          <div style="position:absolute;left:72px;top:114px;right:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+            <div class="pill" style="background:${bg};font-size:24px;">${featTitle}</div>
+            <div class="sticker-sm" style="background:#FFFFFF;border-radius:18px;padding:14px 26px;font-size:23px;font-weight:800;flex:1;">
+              ${featDesc}
+            </div>
+          </div>
+
+          <div style="position:absolute;left:72px;top:206px;right:72px;height:724px;">
+            <div class="browser-frame" style="width:100%;height:100%;">
+              <div class="browser-chrome">
+                <div class="browser-dots">
+                  <span class="browser-dot" style="background:#FF6A13;"></span>
+                  <span class="browser-dot" style="background:#FFE15A;"></span>
+                  <span class="browser-dot" style="background:#93EDC3;"></span>
+                </div>
+                <span>Dukaan Dost · Feature Showcase (Illustrative Demo Data)</span>
+                <span style="background:${bg};border:2px solid var(--ink);border-radius:999px;padding:3px 14px;font-size:14px;">LIVE SCREEN</span>
+              </div>
+              <div style="width:100%;height:674px;overflow:hidden;">
+                <img src="${screen}" style="width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(${zoom});" />
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScene6(t) {
+      // 119.0 - 141.0s: How It Works & Honest Tech Stack
+      const local = t - 119.0;
+      const steps = [
+        { title: '1. SPEAK OR TYPE', sub: 'Web Speech API (if supported) or text input', bg: '#FFE15A', at: 0.4 },
+        { title: '2. COMMAND PARSING', sub: 'Deterministic local Telugu / Tenglish / English rules', bg: '#93EDC3', at: 3.2 },
+        { title: '3. CUSTOMER MATCH', sub: 'Stops and prompts on duplicate names', bg: '#C6B0FF', at: 6.0 },
+        { title: '4. EDITABLE PREVIEW', sub: 'Shows previous due, delta & projected balance', bg: '#FF9CC5', at: 8.6 },
+        { title: '5. EXPLICIT CONFIRM', sub: 'Nothing saves without manual Confirm tap', bg: '#FFE15A', at: 10.8 },
+        { title: '6. UPDATED LEDGER', sub: 'Persists in browser localStorage (demo prototype)', bg: '#93EDC3', at: 12.8 },
+      ];
+
+      const stackPills = [
+        'React 19 + TypeScript',
+        'Vite + Tailwind CSS',
+        'Deterministic Browser Parser',
+        'Browser localStorage',
+        'No External AI Engine',
+        'Illustrative Prototype',
+      ];
+      const pStack = easeOut(seg(local, 13.8, 15.2));
+
+      return `
+        <div class="scene-layer" style="background:var(--paper);">
+          <div class="dots"></div>
+          ${topBar('05 · How It Works & Stack', '#C6B0FF')}
+
+          <div style="position:absolute;left:84px;right:84px;top:128px;">
+            <h2 class="display" style="font-size:66px;text-align:center;">
+              Transparent Architecture. Built to Verify.
+            </h2>
+
+            <div style="margin-top:40px;display:grid;grid-template-columns:repeat(3, 1fr);gap:28px;">
+              ${steps.map((s) => {
+                const a = easeOut(seg(local, s.at, s.at + 0.9));
+                const active = local >= s.at && local < s.at + 3.2;
+                return `
+                  <div class="sticker" style="background:${s.bg};border-radius:26px;padding:28px 30px;opacity:${a};transform:translateY(${lerp(30,0,a)}px) scale(${active ? 1.03 : 1});">
+                    <div class="display" style="font-size:34px;">${s.title}</div>
+                    <div style="margin-top:10px;font-size:23px;font-weight:700;line-height:1.3;">${s.sub}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="sticker" style="margin-top:38px;background:var(--ink);color:var(--paper);border-radius:28px;padding:26px 34px;opacity:${pStack};transform:translateY(${lerp(24,0,pStack)}px);">
+              <div style="font-size:18px;font-weight:900;letter-spacing:0.1em;color:var(--butter);text-transform:uppercase;">
+                Honest Technical Scope · Current Illustrative Prototype
+              </div>
+              <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:14px;">
+                ${stackPills.map((p) => `
+                  <span style="background:var(--paper);color:var(--ink);border:2.5px solid var(--butter);border-radius:999px;padding:8px 22px;font-size:21px;font-weight:800;">
+                    ${p}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScene7(t) {
+      // 141.0 - end: Closing
+      const local = t - 141.0;
+      if (local < 6.6) {
+        const a1 = easeOut(seg(local, 0.2, 0.9));
+        const a2 = easeOut(seg(local, 1.8, 2.5));
+        const a3 = easeOut(seg(local, 3.4, 4.2));
+        return `
+          <div class="scene-layer" style="background:var(--butter);">
+            <div class="dots" style="opacity:0.45;"></div>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;">
+              <div class="sticker" style="background:var(--paper);border-radius:30px;padding:22px 54px;opacity:${a1};transform:scale(${lerp(0.85,1,a1)});">
+                <div class="display" style="font-size:74px;">LESS MANUAL WORK.</div>
+              </div>
+              <div class="sticker" style="background:var(--mint);border-radius:30px;padding:22px 54px;opacity:${a2};transform:scale(${lerp(0.85,1,a2)});">
+                <div class="display" style="font-size:74px;">MORE CLARITY.</div>
+              </div>
+              <div class="sticker" style="background:var(--lilac);border-radius:30px;padding:22px 54px;opacity:${a3};transform:scale(${lerp(0.85,1,a3)});">
+                <div class="display" style="font-size:74px;">YOUR LEDGER. YOUR CONTROL.</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const pLogo = easeOut(seg(local, 6.6, 7.6));
+      const pTag = easeOut(seg(local, 8.2, 9.2));
+      const fadeOut = 1 - seg(t, (TIMELINE?.totalDuration || 157) - 1.2, TIMELINE?.totalDuration || 157);
+      return `
+        <div class="scene-layer" style="background:var(--tang);opacity:${fadeOut};">
+          <div class="dots" style="opacity:0.45;"></div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+            <div class="sticker" style="background:var(--paper);border-radius:40px;padding:34px 56px;display:inline-flex;align-items:center;gap:26px;opacity:${pLogo};transform:scale(${lerp(0.75,1,pLogo)});">
+              ${KITE_SVG(118)}
+              <span class="display" style="font-size:108px;">DUKAAN DOST</span>
+            </div>
+            <div class="display" style="margin-top:34px;font-size:76px;color:var(--ink);opacity:${pTag};transform:translateY(${lerp(24,0,pTag)}px);">
+              Speak it. <span style="background:var(--butter);padding:4px 22px;border-radius:20px;border:4px solid var(--ink);">Verify it.</span> Save it.
+            </div>
+            <div class="pill" style="margin-top:30px;background:var(--ink);color:var(--mint);font-size:28px;padding:16px 40px;opacity:${pTag};">
+              VOICE IN. QUIET VISUAL OUT.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const ASSET_PATHS = [
+      '/assets/kirana_counter_scene.jpg',
+      '/assets/udhaar_notebook_chaos.jpg',
+      '/assets/screens/01_hero.png',
+      '/assets/screens/02_voice_desk_idle.png',
+      '/assets/screens/03_voice_desk_typed.png',
+      '/assets/screens/04_voice_desk_duplicate.png',
+      '/assets/screens/05_voice_desk_confirm_ramesh.png',
+      '/assets/screens/06_voice_desk_saved_ramesh.png',
+      '/assets/screens/07_voice_desk_repay_suresh.png',
+      '/assets/screens/08_voice_desk_repay_saved.png',
+      '/assets/screens/09_ledger_list.png',
+      '/assets/screens/10_ledger_privacy_on.png',
+      '/assets/screens/11_voice_desk_privacy_on.png',
+      '/assets/screens/12_estimator.png',
+      '/assets/screens/13_phone_tour.png',
+    ];
+    const PRELOADED = new Map();
+
+    window.preloadAssets = async function preloadAssets() {
+      await document.fonts.ready;
+      await Promise.all(
+        ASSET_PATHS.map(async (src) => {
+          const img = new Image();
+          img.src = src;
+          await img.decode().catch(() => new Promise((res) => { img.onload = res; img.onerror = res; }));
+          PRELOADED.set(src, img);
+        })
+      );
+      return PRELOADED.size;
+    };
+
+    window.renderFrame = function renderFrame(t) {
+      let html = '';
+      if (t < 14.8) html = renderScene1(t);
+      else if (t < 34.5) html = renderScene2(t);
+      else if (t < 55.0) html = renderScene3(t);
+      else if (t < 93.6) html = renderScene4(t);
+      else if (t < 119.0) html = renderScene5(t);
+      else if (t < 141.0) html = renderScene6(t);
+      else html = renderScene7(t);
+
+      document.getElementById('stage').innerHTML = html + captionOverlay(t) + progressOverlay(t);
+    };
+
+    window.renderThumbnail = function renderThumbnail() {
+      document.getElementById('stage').innerHTML = `
+        <div class="scene-layer" style="background:var(--tang);">
+          <div class="dots" style="opacity:0.45;"></div>
+          <div style="position:absolute;left:72px;top:76px;width:900px;display:flex;flex-direction:column;gap:26px;">
+            <div class="brand-chip" style="width:fit-content;padding:14px 28px;">
+              ${KITE_SVG(52)}
+              <span class="display" style="font-size:44px;">dukaan dost</span>
+            </div>
+            <h1 class="display" style="font-size:106px;line-height:0.92;color:var(--ink);">
+              Speak it.<br/>
+              <span style="background:var(--butter);padding:2px 22px;border-radius:24px;border:5px solid var(--ink);display:inline-block;margin:10px 0;">Verify it.</span><br/>
+              Save it.
+            </h1>
+            <div class="pill" style="background:var(--ink);color:var(--mint);width:fit-content;font-size:28px;padding:16px 34px;">
+              VOICE IN · QUIET VISUAL OUT
+            </div>
+            <div style="font-size:30px;font-weight:800;color:var(--ink);max-width:780px;line-height:1.25;">
+              Voice-First Udhaar Assistant for Indian Kirana Stores · Telugu, Tenglish &amp; English
+            </div>
+          </div>
+
+          <div style="position:absolute;right:64px;top:92px;width:860px;height:520px;transform:rotate(2deg);">
+            <div class="browser-frame" style="width:100%;height:100%;">
+              <div class="browser-chrome">
+                <div class="browser-dots">
+                  <span class="browser-dot" style="background:#FF6A13;"></span>
+                  <span class="browser-dot" style="background:#FFE15A;"></span>
+                  <span class="browser-dot" style="background:#93EDC3;"></span>
+                </div>
+                <span>Voice Desk · Preview Before Saving</span>
+              </div>
+              <img src="/assets/screens/05_voice_desk_confirm_ramesh.png" style="width:100%;height:474px;object-fit:cover;object-position:top center;" />
+            </div>
+          </div>
+
+          <div class="sticker" style="position:absolute;right:120px;bottom:76px;width:620px;height:310px;border-radius:28px;overflow:hidden;transform:rotate(-2.5deg);background:var(--paper);">
+            <img src="/assets/kirana_counter_scene.jpg" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+        </div>
+      `;
+    };
+  </script>
+</body>
+</html>

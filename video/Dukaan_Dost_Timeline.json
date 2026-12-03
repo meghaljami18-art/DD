@@ -1,0 +1,220 @@
+{
+  "totalDuration": 157,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Powerful Opening",
+      "start": 0,
+      "end": 14.8
+    },
+    {
+      "id": 2,
+      "name": "The Problem",
+      "start": 14.8,
+      "end": 34.5
+    },
+    {
+      "id": 3,
+      "name": "Introducing the Solution",
+      "start": 34.5,
+      "end": 55
+    },
+    {
+      "id": 4,
+      "name": "Live Product Demonstration",
+      "start": 55,
+      "end": 93.6
+    },
+    {
+      "id": 5,
+      "name": "Explore Website Features",
+      "start": 93.6,
+      "end": 119
+    },
+    {
+      "id": 6,
+      "name": "How It Works & Technology",
+      "start": 119,
+      "end": 141
+    },
+    {
+      "id": 7,
+      "name": "Powerful Closing",
+      "start": 141,
+      "end": 157
+    }
+  ],
+  "beats": [
+    {
+      "id": "s1_1",
+      "scene": 1,
+      "start": 0.35,
+      "end": 6.583,
+      "duration": 6.233,
+      "text": "Everyday sales, countless transactions, and a credit notebook to manage at busy Indian kirana stores."
+    },
+    {
+      "id": "s1_2",
+      "scene": 1,
+      "start": 7.4,
+      "end": 13.547,
+      "duration": 6.147,
+      "text": "Meet Dukaan Dost. Speak it, verify it, save it — your voice-first udhaar assistant."
+    },
+    {
+      "id": "s2_1",
+      "scene": 2,
+      "start": 15.4,
+      "end": 21.373,
+      "duration": 5.973,
+      "text": "During rush hours, writing paper entries or tapping complicated forms slows down the counter."
+    },
+    {
+      "id": "s2_2",
+      "scene": 2,
+      "start": 22.4,
+      "end": 28.936,
+      "duration": 6.536,
+      "text": "Customer balances are hard to recall, and similar names like two regulars named Ramesh cause confusion."
+    },
+    {
+      "id": "s2_3",
+      "scene": 2,
+      "start": 30,
+      "end": 32.996,
+      "duration": 2.996,
+      "text": "You need speed without sacrificing accuracy."
+    },
+    {
+      "id": "s3_1",
+      "scene": 3,
+      "start": 35.4,
+      "end": 40.292,
+      "duration": 4.892,
+      "text": "Dukaan Dost introduces a clean principle: Voice In, Quiet Visual Out."
+    },
+    {
+      "id": "s3_2",
+      "scene": 3,
+      "start": 41.4,
+      "end": 47.491,
+      "duration": 6.091,
+      "text": "Speak or type naturally in Telugu, Tenglish, or everyday English right inside the Voice Desk."
+    },
+    {
+      "id": "s3_3",
+      "scene": 3,
+      "start": 48,
+      "end": 54.728,
+      "duration": 6.728,
+      "text": "Your Customer Khata stays crystal clear on screen, while balances stay off spoken audio by default."
+    },
+    {
+      "id": "s4_1",
+      "scene": 4,
+      "start": 55.4,
+      "end": 61.722,
+      "duration": 6.322,
+      "text": "Watch an illustrative demo on the live website: Ramesh ki 500 rupees udhaar add cheyyi."
+    },
+    {
+      "id": "s4_2",
+      "scene": 4,
+      "start": 62.4,
+      "end": 69.127,
+      "duration": 6.728,
+      "text": "Where browser speech recognition is supported, speech converts to text for the built-in deterministic parser."
+    },
+    {
+      "id": "s4_3",
+      "scene": 4,
+      "start": 69.6,
+      "end": 76.604,
+      "duration": 7.004,
+      "text": "Since two demo customers share the name Ramesh, the desk stops and asks you to pick Ramesh Kumar."
+    },
+    {
+      "id": "s4_4",
+      "scene": 4,
+      "start": 76.824,
+      "end": 85.712,
+      "duration": 8.888,
+      "text": "Review the editable preview — previous due and new balance — then tap Confirm and Save."
+    },
+    {
+      "id": "s4_5",
+      "scene": 4,
+      "start": 85.932,
+      "end": 93.536,
+      "duration": 7.604,
+      "text": "Repayments like Suresh 200 rupees ichadu follow the same rule: no accidental saves."
+    },
+    {
+      "id": "s5_1",
+      "scene": 5,
+      "start": 93.756,
+      "end": 102.121,
+      "duration": 8.365,
+      "text": "Explore Customer Khata to search accounts, filter pending or settled balances, and inspect transaction history."
+    },
+    {
+      "id": "s5_2",
+      "scene": 5,
+      "start": 102.341,
+      "end": 110.209,
+      "duration": 7.868,
+      "text": "Switch on Privacy mode anytime to mask amounts, customer details, notes, and voice transcripts on screen."
+    },
+    {
+      "id": "s5_3",
+      "scene": 5,
+      "start": 110.429,
+      "end": 118.854,
+      "duration": 8.424,
+      "text": "Plus, an adjustable Illustrative Estimator models sample twenty-six-day credit volume as an example."
+    },
+    {
+      "id": "s6_1",
+      "scene": 6,
+      "start": 119.074,
+      "end": 124.181,
+      "duration": 5.107,
+      "text": "Built as a responsive React and TypeScript web prototype, every step stays transparent."
+    },
+    {
+      "id": "s6_2",
+      "scene": 6,
+      "start": 124.401,
+      "end": 132.691,
+      "duration": 8.29,
+      "text": "Voice or text flows through deterministic browser rules, customer lookup, preview, and explicit confirmation."
+    },
+    {
+      "id": "s6_3",
+      "scene": 6,
+      "start": 132.911,
+      "end": 140.873,
+      "duration": 7.963,
+      "text": "Entries persist in browser localStorage with no cloud database or external AI engine."
+    },
+    {
+      "id": "s7_1",
+      "scene": 7,
+      "start": 141.093,
+      "end": 147.538,
+      "duration": 6.444,
+      "text": "Less manual work. More clarity. Better ledger control at your counter."
+    },
+    {
+      "id": "s7_2",
+      "scene": 7,
+      "start": 147.758,
+      "end": 154.999,
+      "duration": 7.241,
+      "text": "Dukaan Dost. Speak it, verify it, save it. Voice In, Quiet Visual Out."
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+
+PS D:\DLD\dukaan-dost (7)> docker run --name dd-postgres `
+>>   -e POSTGRES_USER=postgres `
+>>   -e POSTGRES_PASSWORD=postgres `
+>>   -e POSTGRES_DB=dukaan_dost `
+>>   -p 5432:5432 `
+>>   -d postgres:16-alpine
+>> ;
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+PS D:\DLD\dukaan-dost (7)> docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:46:10 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.100.1 (247138)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:42 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+PS D:\DLD\dukaan-dost (7)> docker run --name dd-postgres `
+>>   -e POSTGRES_USER=postgres `
+>>   -e POSTGRES_PASSWORD=postgres `
+>>   -e POSTGRES_DB=dukaan_dost `
+>>   -p 5432:5432 `
+>>   -d postgres:16-alpine
+Unable to find image 'postgres:16-alpine' locally
+16-alpine: Pulling from library/postgres
+98e9a0326760: Pull complete
+6cedc56424d1: Pull complete
+59b353deb50e: Pull complete
+576cb8ef4643: Pull complete
+7a36a4ed4172: Pull complete
+8e5860b895ab: Pull complete
+47714f1b82c2: Pull complete
+b9f6a8f632b2: Pull complete
+cc382d912eb7: Pull complete
+881fc932939e: Already exists
+02682a6b40e8: Download complete
+dada3b93fb98: Download complete
+Digest: sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+Status: Downloaded newer image for postgres:16-alpine
+842f0c315621bcd750097f1ee7ab4438338a011a16df057bcf5233976401700c
+PS D:\DLD\dukaan-dost (7)> docker ps
+CONTAINER ID   IMAGE                COMMAND                  CREATED          STATUS              PORTS                                         NAMES
+842f0c315621   postgres:16-alpine   "docker-entrypoint.s…"   42 seconds ago   Up 41 seconds       0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   dd-postgres
+37bd5afec404   c337a8be9f50         "docker-entrypoint.s…"   3 days ago       Up About a minute   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   dukaan-dost6-dukaan-dost-1
+PS D:\DLD\dukaan-dost (7)> docker exec -it dd-postgres pg_isready -U postgres
+/run/postgresql:5432 - accepting connections
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug dd-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS D:\DLD\dukaan-dost (7)> docker exec -it dd-postgres pg_isready -U postgres
+/run/postgresql:5432 - accepting connections
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug dd-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS D:\DLD\dukaan-dost (7)> docker exec -it dd-postgres pg_isready -U postgres
+/run/postgresql:5432 - accepting connections
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug dd-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS D:\DLD\dukaan-dost (7)> $env:TEST_DATABASE_URL="postgresql://postgres:postgres@localhost:5432/dukaan_dost"
+PS D:\DLD\dukaan-dost (7)> npx tsx --test src/server/postgres.integration.test.ts
+Need to install the following packages:
+tsx@4.23.15
+Ok to proceed? (y) y
+node:internal/modules/package_json_reader:301
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'express' imported from D:\DLD\dukaan-dost (7)\src\server\postgres.integration.test.ts
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:768:81)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/megha/AppData/Local/npm-cache/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+    at resolveDirectorySync (file:///C:/Users/megha/AppData/Local/npm-cache/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+    at resolveTsPathsSync (file:///C:/Users/megha/AppData/Local/npm-cache/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.18.0
+✖ src\server\postgres.integration.test.ts (296.5008ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.22
+
+✖ failing tests:
+
+test at src\server\postgres.integration.test.ts:1:1
+✖ src\server\postgres.integration.test.ts (296.5008ms)
+  'test failed'
+PS D:\DLD\dukaan-dost (7)> npm install
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error Found: esbuild@0.25.12
+npm error node_modules/esbuild
+npm error   dev esbuild@"^0.25.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peerOptional esbuild@"^0.27.0 || ^0.28.0" from vite@8.4.0
+npm error node_modules/vite
+npm error   vite@"^8.3.0" from the root project
+npm error   peer vite@"^5.2.0 || ^6 || ^7 || ^8" from @tailwindcss/vite@4.3.5
+npm error   node_modules/@tailwindcss/vite
+npm error     @tailwindcss/vite@"^4.3.3" from the root project
+npm error   1 more (@vitejs/plugin-react)
+npm error
+npm error Conflicting peer dependency: esbuild@0.28.2
+npm error node_modules/tsx/node_modules/esbuild
+npm error   peerOptional esbuild@"^0.27.0 || ^0.28.0" from vite@8.4.0
+npm error   node_modules/vite
+npm error     vite@"^8.3.0" from the root project
+npm error     peer vite@"^5.2.0 || ^6 || ^7 || ^8" from @tailwindcss/vite@4.3.5
+npm error     node_modules/@tailwindcss/vite
+npm error       @tailwindcss/vite@"^4.3.3" from the root project
+npm error     1 more (@vitejs/plugin-react)
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\megha\AppData\Local\npm-cache\_logs\2026-12-01T16_13_57_408Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\megha\AppData\Local\npm-cache\_logs\2026-12-01T16_13_57_408Z-debug-0.log
+PS D:\DLD\dukaan-dost (7)> npm install
+
+added 157 packages, and audited 164 packages in 18s
+
+34 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+PS D:\DLD\dukaan-dost (7)> npm approve-scripts esbuild
+Approved esbuild:
+  added esbuild@0.28.2
+PS D:\DLD\dukaan-dost (7)> npm rebuild esbuild
+rebuilt dependencies successfully
+PS D:\DLD\dukaan-dost (7)> $env:TEST_DATABASE_URL="postgresql://postgres:postgres@localhost:5432/dukaan_dost"
+PS D:\DLD\dukaan-dost (7)> npx tsx --test src/server/postgres.integration.test.ts
+✔ GET /api/health returns clear unconfigured error when DATABASE_URL is missing (35.3412ms)
+✖ PostgreSQL billing, stock, ledger, concurrency, reversal, and action_log integration suite (212.6468ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 810.6032
+
+✖ failing tests:
+
+test at src\server\postgres.integration.test.ts:55:1
+✖ PostgreSQL billing, stock, ledger, concurrency, reversal, and action_log integration suite (212.6468ms)
+  error: password authentication failed for user "postgres"
+      at D:\DLD\dukaan-dost (7)\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (D:\DLD\dukaan-dost (7)\src\server\postgres.integration.test.ts:62:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    length: 104,
+    severity: 'FATAL',
+    code: '28P01',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'auth.c',
+    line: '332',
+    routine: 'auth_failed'
+  }
+PS D:\DLD\dukaan-dost (7)> docker exec dd-postgres printenv POSTGRES_PASSWORD
+
+postgres
+PS D:\DLD\dukaan-dost (7)> docker exec -e PGPASSWORD=postgres dd-postgres psql -h 127.0.0.1 -U postgres -d dukaan_dost -c "SELECT current_user, current_database();"
+ current_user | current_database
+--------------+------------------
+ postgres     | dukaan_dost
+(1 row)
+
+PS D:\DLD\dukaan-dost (7)> Write-Output "TEST_DATABASE_URL set: $([bool]$env:TEST_DATABASE_URL)"
+TEST_DATABASE_URL set: True
+PS D:\DLD\dukaan-dost (7)> Write-Output "DATABASE_URL set: $([bool]$env:DATABASE_URL)"
+DATABASE_URL set: False
+PS D:\DLD\dukaan-dost (7)> Get-Content src/server/postgres.integration.test.ts | Select-Object -First 100
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import path from 'node:path';
+import test, { after, before } from 'node:test';
+import express from 'express';
+import { Pool } from 'pg';
+import { createApiRouter } from './apiRouter';
+import { runMigrations, type MigrationState } from './db';
+
+const TEST_DB_URL = (process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? '').trim();
+const MIGRATIONS_DIR = path.resolve(process.cwd(), 'migrations');
+
+async function startTestServer(pool: Pool | null, state: MigrationState) {
+  const app = express();
+  app.use(express.json({ limit: '1mb' }));
+  app.use(
+    '/api',
+    createApiRouter({
+      getPool: () => pool,
+      getMigrationState: () => state,
+    }),
+  );
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
+  const address = server.address();
+  assert.ok(address && typeof address === 'object');
+  const baseUrl = `http://127.0.0.1:${address.port}`;
+
+  return {
+    baseUrl,
+    close: () => new Promise<void>((resolve, reject) => server.close((e) => (e ? reject(e) : resolve()))),
+  };
+}
+
+test('GET /api/health returns clear unconfigured error when DATABASE_URL is missing', async () => {
+  const srv = await startTestServer(null, {
+    configured: false,
+    migrated: false,
+    appliedVersions: [],
+    error: null,
+  });
+  try {
+    const res = await fetch(`${srv.baseUrl}/api/health`);
+    assert.equal(res.status, 503);
+    const body = (await res.json()) as { ok: boolean; database: { configured: boolean; error: string } };
+    assert.equal(body.ok, false);
+    assert.equal(body.database.configured, false);
+    assert.match(body.database.error, /DATABASE_URL/i);
+  } finally {
+    await srv.close();
+  }
+});
+
+test(
+  'PostgreSQL billing, stock, ledger, concurrency, reversal, and action_log integration suite',
+  { skip: !TEST_DB_URL ? 'Set TEST_DATABASE_URL or DATABASE_URL to run real PostgreSQL integration tests.' : false },
+  async (t) => {
+    const adminPool = new Pool({ connectionString: TEST_DB_URL });
+    const schemaName = `dd_test_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+    await adminPool.query(`CREATE SCHEMA ${schemaName}`);
+    const testUrl = new URL(TEST_DB_URL);
+    testUrl.searchParams.set('options', `-c search_path=${schemaName},public`);
+    const pool = new Pool({ connectionString: testUrl.toString(), max: 12 });
+
+    const migrationState: MigrationState = {
+      configured: true,
+      migrated: false,
+      appliedVersions: [],
+      error: null,
+    };
+
+    const srv = await startTestServer(pool, migrationState);
+
+    before(async () => {
+      // Concurrent migration test on fresh schema: only one runs, both succeed without duplicate seeds.
+      const [m1, m2] = await Promise.all([
+        runMigrations(pool, MIGRATIONS_DIR),
+        runMigrations(pool, MIGRATIONS_DIR),
+      ]);
+      const allApplied = m1.allApplied.length >= m2.allApplied.length ? m1.allApplied : m2.allApplied;
+      migrationState.migrated = true;
+      migrationState.appliedVersions = allApplied;
+    });
+
+    after(async () => {
+      await srv.close();
+      await pool.end();
+      await adminPool.query(`DROP SCHEMA IF EXISTS ${schemaName} CASCADE`);
+      await adminPool.end();
+    });
+
+    await t.test('health, customers view, items, and idempotent migrations work', async () => {
+      const healthRes = await fetch(`${srv.baseUrl}/api/health`);
+      assert.equal(healthRes.status, 200);
+      const health = (await healthRes.json()) as { ok: boolean; database: { ok: boolean } };
+      assert.equal(health.ok, true);
+      assert.equal(health.database.ok, true);
+
+PS D:\DLD\dukaan-dost (7)> Get-Content src/server/db.ts
+import fs from 'node:fs';
+import path from 'node:path';
+import { Pool } from 'pg';
+
+const MIGRATION_LOCK_KEY = 88421001;
+
+export interface MigrationState {
+  configured: boolean;
+  migrated: boolean;
+  appliedVersions: string[];
+  error: string | null;
+}
+
+export function getDatabaseUrl(): string {
+  return (process.env.DATABASE_URL ?? '').trim();
+}
+
+export function createDatabasePool(connectionString = getDatabaseUrl()): Pool | null {
+  if (!connectionString) {
+    return null;
+  }
+
+  const pool = new Pool({
+    connectionString,
+    max: 10,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 10000,
+  });
+
+  pool.on('error', (err) => {
+    console.error('Unexpected PostgreSQL pool error:', err.message);
+  });
+
+  return pool;
+}
+
+export async function runMigrations(
+  pool: Pool,
+  migrationsDir: string,
+): Promise<{ appliedNow: string[]; allApplied: string[] }> {
+  if (!fs.existsSync(migrationsDir)) {
+    throw new Error(`Migrations directory not found: ${migrationsDir}`);
+  }
+
+  const files = fs
+    .readdirSync(migrationsDir)
+    .filter((f) => f.endsWith('.sql'))
+    .sort();
+
+  const client = await pool.connect();
+  let lockAcquired = false;
+
+  try {
+    // Advisory lock prevents concurrent server instances from executing the same migration twice.
+    await client.query('SELECT pg_advisory_lock($1)', [MIGRATION_LOCK_KEY]);
+    lockAcquired = true;
+
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS schema_migrations (
+        version text PRIMARY KEY,
+        applied_at timestamptz NOT NULL DEFAULT now()
+      );
+    `);
+
+    const existingRes = await client.query<{ version: string }>(
+      'SELECT version FROM schema_migrations ORDER BY version ASC',
+    );
+    const appliedSet = new Set(existingRes.rows.map((r) => r.version));
+    const appliedNow: string[] = [];
+
+    for (const file of files) {
+      if (appliedSet.has(file)) {
+        continue;
+      }
+
+      const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
+      await client.query('BEGIN');
+      try {
+        await client.query(sql);
+        await client.query('INSERT INTO schema_migrations (version) VALUES ($1)', [file]);
+        await client.query('COMMIT');
+        appliedSet.add(file);
+        appliedNow.push(file);
+      } catch (err) {
+        await client.query('ROLLBACK').catch(() => {});
+        throw err;
+      }
+    }
+
+    return {
+      appliedNow,
+      allApplied: Array.from(appliedSet).sort(),
+    };
+  } finally {
+    if (lockAcquired) {
+      await client.query('SELECT pg_advisory_unlock($1)', [MIGRATION_LOCK_KEY]).catch(() => {});
+    }
+    client.release();
+  }
+}
+PS D:\DLD\dukaan-dost (7)> $env:TEST_DATABASE_URL = "postgresql://postgres:postgres@127.0.0.1:5432/dukaan_dost"
+PS D:\DLD\dukaan-dost (7)> node --input-type=module -e "import pg from 'pg'; const p = new pg.Client({connectionString: process.env.TEST_DATABASE_URL}); try { await p.connect(); console.log('DATABASE CONNECTION SUCCESSFUL'); console.log((await p.query('SELECT current_user, current_database()')).rows); } catch(e) { console.error(e.message); process.exitCode=1; } finally { await p.end(); }"
+password authentication failed for user "postgres"
+PS D:\DLD\dukaan-dost (7)> docker port dd-postgres
+5432/tcp -> 0.0.0.0:5432
+5432/tcp -> [::]:5432
+PS D:\DLD\dukaan-dost (7)> Test-NetConnection 127.0.0.1 -Port 5432
+
+
+ComputerName     : 127.0.0.1
+RemoteAddress    : 127.0.0.1
+RemotePort       : 5432
+InterfaceAlias   : Loopback Pseudo-Interface 1
+SourceAddress    : 127.0.0.1
+TcpTestSucceeded : True
+
+
+
+PS D:\DLD\dukaan-dost (7)> docker exec -e PGPASSWORD=postgres dd-postgres psql -h 127.0.0.1 -U postgres -d dukaan_dost -c "SELECT inet_server_addr(), inet_server_port(), version();"
+ inet_server_addr | inet_server_port |                                         version
+------------------+------------------+------------------------------------------------------------------------------------------
+ 127.0.0.1        |             5432 | PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+PS D:\DLD\dukaan-dost (7)> docker logs --tail 50 dd-postgres
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-12-01 16:06:22.250 UTC [35] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-12-01 16:06:22.883 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-01 16:06:22.886 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-01 16:06:22.894 UTC [44] LOG:  database system was shut down at 2026-12-01 16:06:22 UTC
+2026-12-01 16:06:22.899 UTC [41] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-01 16:06:23.039 UTC [41] LOG:  received fast shutdown request
+2026-12-01 16:06:23.041 UTC [41] LOG:  aborting any active transactions
+2026-12-01 16:06:23.044 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+2026-12-01 16:06:23.044 UTC [42] LOG:  shutting down
+2026-12-01 16:06:23.046 UTC [42] LOG:  checkpoint starting: shutdown immediate
+2026-12-01 16:06:23.137 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.073 s, total=0.093 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+2026-12-01 16:06:23.143 UTC [41] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-01 16:06:23.268 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-01 16:06:23.269 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01 16:06:23.269 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01 16:06:23.272 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-01 16:06:23.277 UTC [57] LOG:  database system was shut down at 2026-12-01 16:06:23 UTC
+2026-12-01 16:06:23.283 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01 16:11:23.305 UTC [55] LOG:  checkpoint starting: time
+2026-12-01 16:11:27.589 UTC [55] LOG:  checkpoint complete: wrote 45 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.240 s, sync=0.021 s, total=4.285 s; sync files=12, longest=0.008 s, average=0.002 s; distance=252 kB, estimate=252 kB; lsn=0/1988F68, redo lsn=0/1988F30
+PS D:\DLD\dukaan-dost (7)> docker exec -it dd-postgres psql -U postgres -d dukaan_dost -c "SELECT line_number, type, database, user_name, address, auth_method, error FROM pg_hba_file_rules;"
+ line_number | type  |   database    | user_name |  address  |  auth_method  | error
+-------------+-------+---------------+-----------+-----------+---------------+-------
+         117 | local | {all}         | {all}     |           | trust         |
+         119 | host  | {all}         | {all}     | 127.0.0.1 | trust         |
+         121 | host  | {all}         | {all}     | ::1       | trust         |
+         124 | local | {replication} | {all}     |           | trust         |
+         125 | host  | {replication} | {all}     | 127.0.0.1 | trust         |
+         126 | host  | {replication} | {all}     | ::1       | trust         |
+         128 | host  | {all}         | {all}     | all       | scram-sha-256 |
+(7 rows)
+
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug dd-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS D:\DLD\dukaan-dost (7)> docker exec -it dd-postgres psql -U postgres -d dukaan_dost -c "SHOW password_encryption;"
+ password_encryption
+---------------------
+ scram-sha-256
+(1 row)
+
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug dd-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS D:\DLD\dukaan-dost (7)> docker exec dd-postgres psql -U postgres -d postgres -c "ALTER ROLE postgres WITH PASSWORD 'postgres';"
+ALTER ROLE
+PS D:\DLD\dukaan-dost (7)> node --input-type=module -e "import pg from 'pg'; const p = new pg.Client({connectionString: process.env.TEST_DATABASE_URL}); try { await p.connect(); console.log('DATABASE CONNECTION SUCCESSFUL'); console.log((await p.query('SELECT current_user, current_database()')).rows); } catch(e) { console.error(e.message); process.exitCode=1; } finally { await p.end(); }"
+password authentication failed for user "postgres"
+PS D:\DLD\dukaan-dost (7)> node --input-type=module -e "const u = new URL(process.env.TEST_DATABASE_URL); console.log({host:u.hostname, port:u.port, user:u.username, database:u.pathname, passwordPresent:!!u.password});"
+{
+  host: '127.0.0.1',
+  port: '5432',
+  user: 'postgres',
+  database: '/dukaan_dost',
+  passwordPresent: true
+}
+PS D:\DLD\dukaan-dost (7)> docker logs --tail 40 dd-postgres
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-12-01 16:06:22.883 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-01 16:06:22.886 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-01 16:06:22.894 UTC [44] LOG:  database system was shut down at 2026-12-01 16:06:22 UTC
+2026-12-01 16:06:22.899 UTC [41] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-01 16:06:23.039 UTC [41] LOG:  received fast shutdown request
+2026-12-01 16:06:23.041 UTC [41] LOG:  aborting any active transactions
+2026-12-01 16:06:23.044 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+2026-12-01 16:06:23.044 UTC [42] LOG:  shutting down
+2026-12-01 16:06:23.046 UTC [42] LOG:  checkpoint starting: shutdown immediate
+2026-12-01 16:06:23.137 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.073 s, total=0.093 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+2026-12-01 16:06:23.143 UTC [41] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-01 16:06:23.268 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-01 16:06:23.269 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01 16:06:23.269 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01 16:06:23.272 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-01 16:06:23.277 UTC [57] LOG:  database system was shut down at 2026-12-01 16:06:23 UTC
+2026-12-01 16:06:23.283 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01 16:11:23.305 UTC [55] LOG:  checkpoint starting: time
+2026-12-01 16:11:27.589 UTC [55] LOG:  checkpoint complete: wrote 45 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.240 s, sync=0.021 s, total=4.285 s; sync files=12, longest=0.008 s, average=0.002 s; distance=252 kB, estimate=252 kB; lsn=0/1988F68, redo lsn=0/1988F30
+PS D:\DLD\dukaan-dost (7)> docker inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" dd-postgres
+172.17.0.2
+PS D:\DLD\dukaan-dost (7)> docker exec dd-postgres psql -U postgres -d postgres -c "SELECT rolname, rolpassword FROM pg_authid WHERE rolname = 'postgres';"
+ rolname  |                                                              rolpassword
+----------+---------------------------------------------------------------------------------------------------------------------------------------
+ postgres | SCRAM-SHA-256$4096:HLjx+MTGJsgRJnBk2V9aQQ==$d4znyNBA9Xv8x/k806WF2j+dXL2usldc/sfz6G4SBQw=:5nbGWHk5t3YRQKelenI2YOFfP64I4xgyhwCq96+L0RM=
+(1 row)
+
+PS D:\DLD\dukaan-dost (7)> docker exec dd-postgres psql -U postgres -d postgres -c "ALTER ROLE postgres WITH LOGIN PASSWORD 'postgres';"
+ALTER ROLE
+PS D:\DLD\dukaan-dost (7)> docker exec -e PGPASSWORD=postgres dd-postgres psql -h 172.17.0.2 -U postgres -d dukaan_dost -c "SELECT current_user, current_database();"
+ current_user | current_database
+--------------+------------------
+ postgres     | dukaan_dost
+(1 row)
+
+PS D:\DLD\dukaan-dost (7)> node --input-type=module -e "import pg from 'pg'; const p = new pg.Client({connectionString: process.env.TEST_DATABASE_URL}); try { await p.connect(); console.log('DATABASE CONNECTION SUCCESSFUL'); console.log((await p.query('SELECT current_user, current_database()')).rows); } catch(e) { console.error(e.message); process.exitCode=1; } finally { await p.end(); }"
+password authentication failed for user "postgres"
+PS D:\DLD\dukaan-dost (7)>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

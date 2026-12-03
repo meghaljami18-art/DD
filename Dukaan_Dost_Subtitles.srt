@@ -1,0 +1,83 @@
+1
+00:00:00,350 --> 00:00:06,583
+Everyday sales, countless transactions, and a credit notebook to manage at busy Indian kirana stores.
+
+2
+00:00:07,400 --> 00:00:13,547
+Meet Dukaan Dost. Speak it, verify it, save it — your voice-first udhaar assistant.
+
+3
+00:00:15,400 --> 00:00:21,373
+During rush hours, writing paper entries or tapping complicated forms slows down the counter.
+
+4
+00:00:22,400 --> 00:00:28,936
+Customer balances are hard to recall, and similar names like two regulars named Ramesh cause confusion.
+
+5
+00:00:30,000 --> 00:00:32,996
+You need speed without sacrificing accuracy.
+
+6
+00:00:35,400 --> 00:00:40,292
+Dukaan Dost introduces a clean principle: Voice In, Quiet Visual Out.
+
+7
+00:00:41,400 --> 00:00:47,491
+Speak or type naturally in Telugu, Tenglish, or everyday English right inside the Voice Desk.
+
+8
+00:00:48,000 --> 00:00:54,728
+Your Customer Khata stays crystal clear on screen, while balances stay off spoken audio by default.
+
+9
+00:00:55,400 --> 00:01:01,722
+Watch an illustrative demo on the live website: Ramesh ki 500 rupees udhaar add cheyyi.
+
+10
+00:01:02,400 --> 00:01:09,127
+Where browser speech recognition is supported, speech converts to text for the built-in deterministic parser.
+
+11
+00:01:09,600 --> 00:01:16,604
+Since two demo customers share the name Ramesh, the desk stops and asks you to pick Ramesh Kumar.
+
+12
+00:01:16,824 --> 00:01:25,712
+Review the editable preview — previous due and new balance — then tap Confirm and Save.
+
+13
+00:01:25,932 --> 00:01:33,536
+Repayments like Suresh 200 rupees ichadu follow the same rule: no accidental saves.
+
+14
+00:01:33,756 --> 00:01:42,121
+Explore Customer Khata to search accounts, filter pending or settled balances, and inspect transaction history.
+
+15
+00:01:42,341 --> 00:01:50,209
+Switch on Privacy mode anytime to mask amounts, customer details, notes, and voice transcripts on screen.
+
+16
+00:01:50,429 --> 00:01:58,854
+Plus, an adjustable Illustrative Estimator models sample twenty-six-day credit volume as an example.
+
+17
+00:01:59,074 --> 00:02:04,181
+Built as a responsive React and TypeScript web prototype, every step stays transparent.
+
+18
+00:02:04,401 --> 00:02:12,691
+Voice or text flows through deterministic browser rules, customer lookup, preview, and explicit confirmation.
+
+19
+00:02:12,911 --> 00:02:20,873
+Entries persist in browser localStorage with no cloud database or external AI engine.
+
+20
+00:02:21,093 --> 00:02:27,538
+Less manual work. More clarity. Better ledger control at your counter.
+
+21
+00:02:27,758 --> 00:02:34,999
+Dukaan Dost. Speak it, verify it, save it. Voice In, Quiet Visual Out.
